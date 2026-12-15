@@ -8,12 +8,12 @@ APPS = [
   intro="Chaldean Easy is an app built specifically to teach spoken Chaldean (Soorath / Syriac / Assyrian) to English speakers, with real human voices, easy English transliteration, cartoon characters and bite-sized daily lessons.",
   for_="Iraqi Christian diaspora families, people reconnecting with their heritage, and anyone curious about one of the world's oldest living languages.",
   feats=["24 units covering greetings, family, food, body parts, verbs and more","Every word written in easy English letters (transliteration), so you can start speaking before learning the alphabet","Real recordings by native Chaldean speakers (male and female voices)","Games: Bubble Pop, Word Scramble, Matching Pairs, True or False and more","Flashcards, dialogues and cultural proverbs","Daily learning path with XP and streaks","Kids Mode, a grammar reference guide and a Chaldean alphabet explorer"],
-  price="Unit 1 is free, no account needed. Full access is $14.99/month or $99.99/year.", kw="learn Chaldean, Soorath, Syriac, Assyrian, Neo-Aramaic, Chaldean language app",
+  price="Unit 1 is free, no account needed. Full access is $12.99/month, $99.99/year, or $149.99 for lifetime access.", kw="learn Chaldean, Soorath, Syriac, Assyrian, Neo-Aramaic, Chaldean language app",
   faq=[("Is there an app to learn spoken Chaldean?","Yes. Chaldean Easy is an iPhone app built specifically to teach spoken Chaldean Neo-Aramaic (Soorath) to English speakers. It has 24 units, recordings by native male and female Chaldean speakers, games, flashcards and a daily learning path. Unit 1 is free."),
    ("Can I learn Chaldean without reading the Aramaic alphabet?","Yes. Every word is shown in English letters (transliteration) with native audio, so you can start speaking before you learn the script. An alphabet explorer is included when you are ready."),
    ("Is Chaldean the same as Soorath, Sureth or Assyrian?","They are closely related. Soorath (also written Sureth or Soureth) is what many speakers call their spoken Neo-Aramaic. Chaldean and Assyrian speakers can usually understand each other, with differences in accent and some vocabulary by village and region. Chaldean Easy teaches the Chaldean variety."),
    ("Is Chaldean Easy good for kids?","Yes. It has a Kids Mode and game-based practice, so parents can use it to pass the family language on to their children."),
-   ("How much does Chaldean Easy cost?","The app is free to download and Unit 1 is free with no account required. Full access to all 24 units is $14.99 per month or $99.99 per year."),
+   ("How much does Chaldean Easy cost?","The app is free to download and Unit 1 is free with no account required. Full access to all 24 units is $12.99 per month, $99.99 per year, or $149.99 for lifetime access."),
    ("Is Chaldean Easy available on Android?","Chaldean Easy is currently available for iPhone on the App Store.")]),
  dict(slug="america-easy-learn-english", name="America Easy – Learn English", id="6832024234",
   icon="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/38/e4/6b/38e46b7b-be9f-dcaf-7f89-eee14c126b57/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
@@ -54,6 +54,14 @@ APPS = [
   for_="Arabs living in or moving to Spain, travelers and students.",
   feats=["60 lessons in 11 units, from greetings and numbers to restaurants, shopping, the doctor and work","A \"Living in Spain\" unit: government offices, empadronamiento, NIE and TIE, opening a bank account","Clear help with ser vs estar, and tú vs usted","Every word has a picture, Spanish audio, Arabic audio and a pronunciation hint in Arabic letters","Dialogues, quizzes, listening games and a Word Bank","No account, no ads, no tracking"],
   price="Unit 1 is free. Pro unlocks all units and games (monthly or yearly, with a free trial for new subscribers).", kw="learn Spanish in Arabic, تعلم الإسبانية, Spanish for Arabic speakers, Spain"),
+
+ dict(slug="learn-parisian-french-easy", name="Learn Parisian French Easy", id="6816782191",
+  icon=BASE+"/img/learn-parisian-french-easy.png",
+  tag="Learn Parisian French in 10 minutes a day", ar="",
+  intro="Learn Parisian French Easy teaches the French spoken in Paris, the easy way. Mr Easy, your friendly coach, uses native voices, colorful pictures and games that make every word stick.",
+  for_="Beginners, travelers, and anyone who wants to speak French with confidence.",
+  feats=["800+ French words and phrases with a real man's and a real woman's voice","A plain-English pronunciation hint for every word, covering silent letters, nasal vowels and liaison","16 fun games, including Listen and Choose, Matching Pairs, Word Boss battles and Market Day","Real French conversations with Julien and Camille","Mr Easy's Town: visit the school, clinic, church and market, then travel back to a medieval French town","Verbs, flashcards, slang and French culture","Earn coins, dress up Mr Easy and collect pets"],
+  price="Free to download, and you can start free. Learn French Easy Pro unlocks every lesson and game for $7.99/month or $59.99/year.", kw="learn French, Parisian French, speak French, French for beginners"),
  dict(slug="watermelon-scanner", name="Watermelon Scanner", id="6784476557",
   icon="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b5/62/0b/b5620b52-0f65-65b8-1913-37ab3c1db6a7/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
   tag="Pick a ripe watermelon with your iPhone camera", ar="",
@@ -387,6 +395,14 @@ for slug,title,desc,secs in ART:
     p=page(title,desc,f"articles/{slug}.html",body,{"@context":"https://schema.org","@type":"Article","headline":title,"author":{"@type":"Person","name":"Athir Maroki"},"datePublished":DATES.get(slug,"2026-11-01")},lang=lg)
     p=p.replace('href="../index.html"','href="../index.html"').replace(f'<a href="{BASE}/">Home</a>',f'<a href="{BASE}/">Home</a>')
     open(f"articles/{slug}.html","w",encoding="utf-8").write(p); urls.append(f"{BASE}/articles/{slug}.html")
+
+# link-in-bio page (mobile first)
+_order=["chaldean-easy","learn-iraqi-arabic-easy","learn-mexican-spanish-easy","learn-parisian-french-easy","german-easy-arabic-edition","isbani-sahl-learn-spanish","america-easy-learn-english"]
+_B={x["slug"]:x for x in APPS}
+_btns="".join(f'<a class="lk" href="{store(_B[k])}"><img src="{_B[k]["icon"]}" alt=""><span><b>{html.escape(_B[k]["name"])}</b><small>{html.escape(_B[k]["tag"])}</small></span></a>' for k in _order)
+_LCSS="body{margin:0;background:#0f3d2b;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif}main{max-width:460px;margin:0 auto;padding:28px 16px}h1{text-align:center;font-size:1.5rem;margin:0 0 4px}p.s{text-align:center;opacity:.85;margin:0 0 22px}.lk{display:flex;align-items:center;gap:14px;background:#fff;color:#1b2b26;text-decoration:none;border-radius:16px;padding:12px 14px;margin:0 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.25)}.lk img{width:60px;height:60px;border-radius:14px}.lk b{display:block;font-size:1.02rem}.lk small{opacity:.7}"
+_lp=f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Easy Language Apps by Athir Maroki</title><meta name="description" content="Free to try on the App Store: Chaldean, Iraqi Arabic, Mexican Spanish, Parisian French, German and more."><link rel="canonical" href="{BASE}/links.html"><style>{_LCSS}</style></head><body><main><h1>Easy Language Apps</h1><p class="s">Real native voices. Free to try on the App Store.</p>{_btns}</main></body></html>'
+open("links.html","w",encoding="utf-8").write(_lp); urls.append(BASE+"/links.html")
 open("sitemap.xml","w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{u}</loc></url>" for u in urls)+"</urlset>")
 llms=["# Easy Language Apps by Athir Maroki","","> Independent iPhone apps for learning spoken languages, especially heritage languages of Iraqi and Arabic-speaking families. Native-speaker audio, games and short daily lessons.","","## Apps",""]
 llms+=[f"- [{a['name']}]({BASE}/{a['slug']}.html): {a['intro']} App Store: {store(a)}" for a in APPS]
