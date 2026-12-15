@@ -76,6 +76,17 @@ main{max-width:880px;margin:0 auto;padding:28px 20px}.grid{display:grid;grid-tem
 .card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.07)}.card img,.hero img{width:84px;height:84px;border-radius:20px}
 .card h2{font-size:1.1rem;margin:10px 0 4px}.card p{margin:0 0 10px;font-size:.95rem}a{color:var(--teal)}.btn{display:inline-block;background:var(--gold);color:#24312e;padding:10px 18px;border-radius:10px;font-weight:700;text-decoration:none}
 .hero{display:flex;gap:18px;align-items:center;margin-bottom:12px}.hero h1{margin:0}footer{text-align:center;padding:30px 20px;font-size:.9rem;opacity:.8}li{margin:4px 0}[dir=rtl]{text-align:right}"""
+
+EXTRA_CSS = """<style>.try{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.07);margin:12px 0}.w{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#f3f7f6;border-radius:12px;padding:12px 14px;margin:8px 0;font:inherit;text-align:left;cursor:pointer}.w:active,.w.on{background:#ffe9a8}.w b{display:block;font-size:1.1rem;color:#0f6b5f}.w span{font-size:.9rem;opacity:.8}.w i{font-style:normal;font-size:1.4rem;margin-left:auto}.shots{display:flex;gap:10px;overflow-x:auto;padding:6px 0 10px}.shots img{height:360px;width:auto;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.2);flex:0 0 auto}.vids{display:flex;gap:14px;flex-wrap:wrap}.vids video{max-width:260px;width:100%;border-radius:14px;background:#000}</style>"""
+def _w(k,sl,en): return f'<button class="w" data-a="chaldean/audio/{k}.mp3"><div><b>{sl}</b><span>{en}</span></div><i>&#9654;</i></button>'
+TRY = EXTRA_CSS + '<h2>Try it: hear real Chaldean</h2><div class="try"><p>Tap a word to hear a native speaker. These are from Lesson 1 in the app.</p>' + \
+ _w("u1_l1_shlama_m","shlama eloKHo","Hello everyone (literally: peace on you all)") + _w("u1_l1_psheena_m","pshena","Welcome") + \
+ _w("u1_l1_shlama_elokh_m","shlama eloKH","Hello to you (to a man)") + _w("u1_l1_shlama_elakh_m","shlama elaKH","Hello to you (to a woman)") + \
+ _w("u1_l1_dialogue_01_m","pshena, amo!","Welcome, uncle!") + _w("u1_l1_dialogue_02_m","shlama elaKH, KHalto!","Hello, auntie!") + \
+ '<p>That is just the first lesson. The app has 24 units, and Unit 1 is free.</p></div>' + \
+ '<h2>See how it works</h2><div class="shots">' + "".join(f'<img src="chaldean/shots/s{i}.jpg" alt="Chaldean Easy app screenshot {i}" loading="lazy">' for i in (1,2,3,4,6,7)) + '</div>' + \
+ '<div class="vids"><video controls playsinline preload="none" poster="chaldean/funny-ad.jpg" src="chaldean/funny-ad.mp4"></video><video controls playsinline preload="none" src="chaldean/preview.mp4"></video></div>' + \
+ """<script>var cur=null;document.querySelectorAll('.w').forEach(function(b){b.onclick=function(){if(cur){cur.pause();}document.querySelectorAll('.w').forEach(function(x){x.classList.remove('on')});cur=new Audio(b.dataset.a);b.classList.add('on');cur.onended=function(){b.classList.remove('on')};cur.play();}});</script>"""
 def page(title, desc, path, body, ld=None, lang="en"):
     canon = f"{BASE}/{path}"
     j = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ""
@@ -101,7 +112,7 @@ for a in APPS:
     rtl = f'<p dir="rtl" lang="ar"><strong>{a["ar"]}</strong></p>' if a["ar"] else ""
     feats="".join(f"<li>{html.escape(f)}</li>" for f in a["feats"])
     body=f"""<header><h1>{html.escape(a['name'])}</h1><p>{html.escape(a['tag'])}</p></header><main><div class="hero"><img src="{a['icon']}" alt="{html.escape(a['name'])} app icon"><a class="btn" href="{store(a)}">Download on the App Store</a></div>{rtl}
-<p>{html.escape(a['intro'])}</p><h2>What's inside</h2><ul>{feats}</ul><h2>Who it's for</h2><p>{html.escape(a['for_'])}</p><h2>Price</h2><p>{html.escape(a['price'])}</p>{faq_html(a)}<p><a class="btn" href="{store(a)}">Get {html.escape(a['name'])}</a></p><p><a href="{BASE}/">&larr; All apps</a></p></main>"""
+<p>{html.escape(a['intro'])}</p>{TRY if a['slug']=='chaldean-easy' else ''}<h2>What's inside</h2><ul>{feats}</ul><h2>Who it's for</h2><p>{html.escape(a['for_'])}</p><h2>Price</h2><p>{html.escape(a['price'])}</p>{faq_html(a)}<p><a class="btn" href="{store(a)}">Get {html.escape(a['name'])}</a></p><p><a href="{BASE}/">&larr; All apps</a></p></main>"""
     ld={"@context":"https://schema.org","@type":"MobileApplication","name":a["name"],"operatingSystem":"iOS","applicationCategory":"EducationalApplication","description":a["intro"],"url":store(a),"image":a["icon"],"author":{"@type":"Person","name":"Athir Maroki"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
     open(a["slug"]+".html","w",encoding="utf-8").write(page(f"{a['name']} — {a['tag']}", a["intro"][:155], a["slug"]+".html", body, ld)); urls.append(f"{BASE}/{a['slug']}.html")
 # articles
